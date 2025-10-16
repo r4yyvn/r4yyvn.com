@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>r4yyvn - Streamer & Designer</title>
+    <meta name="description" content="r4yyvn – Streamer, Designer & Cybersecurity enthusiast creating cyberpunk-inspired visuals and good vibes.">
+    <meta property="og:title" content="r4yyvn" />
+    <meta property="og:description" content="Streamer • Designer • Cybersecurity" />
+    <meta property="og:image" content="/r4yyvn-banner.png" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#ff00ff">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="canonical" href="https://r4yyvn.com" />
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "r4yyvn",
+      "alternateName": "Rayyan",
+      "description": "Streamer, Designer & Cybersecurity enthusiast",
+      "url": "https://r4yyvn.com",
+      "sameAs": [
+        "https://youtube.com/@r4yyvn",
+        "https://tiktok.com/@r4yyvn",
+        "https://instagram.com/r4yyvn"
+      ]
+    }
+    </script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background: #0a0a0a;
+            color: #66ffcc;
+            overflow-x: hidden;
+            cursor: crosshair;
+        }
+
+        /* Animated grid background */
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 0, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 0, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* Glitch effect */
+        .glitch {
+            position: relative;
+            animation: glitch 4s infinite;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes glitch {
+            0%, 90%, 100% { transform: translate(0); }
+            92% { transform: translate(-2px, 2px); }
+            94% { transform: translate(2px, -2px); }
+            96% { transform: translate(-2px, -2px); }
+        }
+
+        /* Container */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Section spacing */
+        section {
+            margin: 80px 0;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 80px 20px 40px;
+            position: relative;
+        }
+
+        .logo {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: bold;
+            color: #ff00ff;
+            text-shadow: 
+                0 0 10px #ff00ff,
+                0 0 20px #ff00ff,
+                0 0 30px #ff00ff;
+            letter-spacing: 10px;
+            animation: neonPulse 3s ease-in-out infinite;
+            animation-delay: 0.2s;
+        }
+
+        @keyframes neonPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .tagline {
+            margin-top: 20px;
+            font-size: clamp(0.9rem, 2.5vw, 1.3rem);
+            color: #00ff88;
+            letter-spacing: 2px;
+        }
+
+        .tagline span {
+            color: #ff00ff;
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 49%, 100% { opacity: 1; }
+            50%, 99% { opacity: 0; }
+        }
+
+        /* Current Status */
+        .status-box {
+            background: rgba(0, 255, 136, 0.1);
+            border: 2px solid #00ff88;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 40px auto;
+            text-align: center;
+            max-width: 600px;
+            opacity: 0;
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 15px;
+            height: 15px;
+            background: #00ff88;
+            border-radius: 50%;
+            margin-right: 10px;
+            animation: pulse 2.5s ease-in-out infinite;
+            box-shadow: 0 0 10px #00ff88;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .status-text {
+            color: #00ff88;
+            font-size: clamp(0.9rem, 2vw, 1.2rem);
+            letter-spacing: 2px;
+        }
+
+        /* Terminal Box */
+        .terminal {
+            background: rgba(10, 10, 10, 0.8);
+            border: 2px solid #ff00ff;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 40px 0;
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.3);
+            position: relative;
+        }
+
+        .terminal::before {
+            content: '● ● ●';
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            color: #ff00ff;
+            font-size: 0.8rem;
+        }
+
+        .terminal-header {
+            color: #ff00ff;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            margin-bottom: 20px;
+            padding-top: 10px;
+        }
+
+        .terminal-content {
+            line-height: 2;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+        }
+
+        .terminal-content p {
+            margin-bottom: 15px;
+        }
+
+        .prompt {
+            color: #ff00ff;
+        }
+
+        /* Featured Section */
+        .featured {
+            background: rgba(10, 10, 10, 0.9);
+            border: 3px solid #ff00ff;
+            border-radius: 15px;
+            padding: clamp(30px, 5vw, 50px);
+            margin: 60px 0;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(255, 0, 255, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .featured::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 0, 255, 0.1), transparent);
+            animation: rotate 6s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .featured-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .featured h2 {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: #ff00ff;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .featured p {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            color: #66ffcc;
+            line-height: 2;
+            margin-bottom: 30px;
+        }
+
+        .stream-btn {
+            display: inline-block;
+            padding: clamp(15px, 3vw, 20px) clamp(30px, 5vw, 50px);
+            background: #ff00ff;
+            color: #0a0a0a;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: bold;
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.5);
+            animation: buttonPulse 3s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+
+        @keyframes buttonPulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 0, 255, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(255, 0, 255, 0.8); }
+        }
+
+        .stream-btn:hover, .stream-btn:focus-visible {
+            background: #00ff88;
+            color: #0a0a0a;
+            box-shadow: 0 0 40px rgba(0, 255, 136, 0.8);
+            transform: scale(1.05);
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .card {
+            background: rgba(10, 10, 10, 0.9);
+            border: 2px solid #00ff88;
+            border-radius: 10px;
+            padding: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 0, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .card:hover::before, .card:focus-within::before {
+            left: 100%;
+        }
+
+        .card:hover, .card:focus-within {
+            transform: translateY(-10px);
+        }
+
+        .card:nth-child(1):hover, .card:nth-child(1):focus-within {
+            border-color: #ff00ff;
+            box-shadow: 0 10px 30px rgba(255, 0, 255, 0.5);
+        }
+
+        .card:nth-child(2):hover, .card:nth-child(2):focus-within {
+            border-color: #00aaff;
+            box-shadow: 0 10px 30px rgba(0, 170, 255, 0.5);
+        }
+
+        .card:nth-child(3):hover, .card:nth-child(3):focus-within {
+            border-color: #00ff88;
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.5);
+        }
+
+        .card h3 {
+            color: #ff00ff;
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .card p {
+            color: #66ffcc;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+        }
+
+        .card ul {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .card ul li {
+            color: #66ffcc;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(102, 255, 204, 0.2);
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+        }
+
+        .card ul li::before {
+            content: '▹ ';
+            color: #ff00ff;
+            font-weight: bold;
+        }
+
+        /* Section divider */
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(to right, transparent, #ff00ff, #00ff88, transparent);
+            margin: 80px 0;
+            opacity: 0.3;
+        }
+
+        /* Kindred Section */
+        .kindred-section {
+            margin: 80px 0;
+            background: linear-gradient(135deg, rgba(108, 92, 231, 0.15), rgba(0, 255, 136, 0.1));
+            border: 3px solid;
+            border-image: linear-gradient(45deg, #6C5CE7, #00ff88) 1;
+            border-radius: 15px;
+            padding: clamp(30px, 5vw, 50px);
+            box-shadow: 0 0 40px rgba(108, 92, 231, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .kindred-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(108, 92, 231, 0.2), transparent);
+            animation: slideShine 4s ease-in-out infinite;
+        }
+
+        @keyframes slideShine {
+            0% { left: -100%; }
+            50% { left: 100%; }
+            100% { left: 100%; }
+        }
+
+        .kindred-content {
+            display: flex;
+            align-items: center;
+            gap: clamp(20px, 5vw, 50px);
+            position: relative;
+            z-index: 1;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .kindred-icon {
+            flex-shrink: 0;
+            width: clamp(140px, 22vw, 200px);
+            height: clamp(140px, 22vw, 200px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: iconFloat 3s ease-in-out infinite;
+            transition: transform 0.3s ease;
+        }
+
+        .kindred-icon:hover {
+            transform: rotateZ(1deg) scale(1.05);
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .mask-symbol {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 0 20px rgba(108, 92, 231, 0.9));
+        }
+
+        .mask-symbol.glow-boost {
+            filter: drop-shadow(0 0 40px rgba(108, 92, 231, 1)) drop-shadow(0 0 60px rgba(0, 255, 136, 0.8));
+            transition: filter 0.5s ease;
+        }
+
+        .mask-symbol svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .kindred-text {
+            flex: 1;
+            min-width: 250px;
+            text-align: left;
+        }
+
+        .kindred-text h2 {
+            color: #6C5CE7;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 15px rgba(108, 92, 231, 0.8);
+        }
+
+        .kindred-quote {
+            color: #66ffcc;
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            font-style: italic;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .kindred-text p {
+            color: #66ffcc;
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            line-height: 2;
+        }
+
+        /* Skills Section */
+        .skills-section {
+            margin: 80px 0;
+        }
+
+        .section-title {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            color: #ff00ff;
+            text-align: center;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px #ff00ff;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+            gap: 20px;
+        }
+
+        .skill-badge {
+            background: rgba(255, 0, 255, 0.1);
+            border: 2px solid #ff00ff;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .skill-badge:hover, .skill-badge:focus {
+            background: rgba(255, 0, 255, 0.3);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.5);
+        }
+
+        .skill-badge span {
+            color: #66ffcc;
+            font-weight: bold;
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+        }
+
+        /* Quote Section */
+        .quote-section {
+            background: rgba(10, 10, 10, 0.8);
+            border-left: 5px solid #ff00ff;
+            padding: clamp(30px, 5vw, 40px);
+            margin: 80px 0;
+            font-style: italic;
+        }
+
+        .quote-section p {
+            font-size: clamp(1.1rem, 3vw, 1.5rem);
+            color: #ff00ff;
+            line-height: 2;
+        }
+
+        /* Social Links */
+        .social-section {
+            margin: 80px 0;
+        }
+
+        .social-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .social-header h3 {
+            color: #ff00ff;
+            font-size: clamp(1.3rem, 3vw, 1.8rem);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .social-header p {
+            color: #66ffcc;
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            display: inline-block;
+            padding: clamp(12px, 2vw, 15px) clamp(25px, 4vw, 30px);
+            background: transparent;
+            border: 2px solid #ff00ff;
+            color: #ff00ff;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: bold;
+            font-size: clamp(0.85rem, 2vw, 1rem);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: #ff00ff;
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .social-btn:hover::before, .social-btn:focus-visible::before {
+            left: 0;
+        }
+
+        .social-btn:hover, .social-btn:focus-visible {
+            color: #0a0a0a;
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.5);
+        }
+
+        /* Matrix rain effect */
+        .matrix-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.08;
+        }
+
+        /* Floating particles */
+        .particle {
+            position: fixed;
+            width: 2px;
+            height: 2px;
+            background: #ff00ff;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: float 15s infinite;
+            z-index: 0;
+            opacity: 0.4;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.4;
+            }
+            90% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #ff00ff;
+            font-size: clamp(0.8rem, 2vw, 0.9rem);
+            border-top: 3px solid;
+            border-image: linear-gradient(to right, #ff00ff, #00ff88) 1;
+            margin-top: 80px;
+        }
+
+        /* Custom cursor trail */
+        .cursor-trail {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            border: 2px solid #ff00ff;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+            box-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+            opacity: 0;
+        }
+
+        /* Scanline effect */
+        .scanline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                transparent 50%,
+                rgba(255, 0, 255, 0.02) 50%
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 9998;
+            animation: scan 8s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(4px); }
+        }
+
+        /* Hidden Console */
+        .console-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .console-overlay.active {
+            display: flex;
+            animation: consoleSlideIn 0.3s ease-out;
+        }
+
+        @keyframes consoleSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .console-window {
+            width: 90%;
+            max-width: 800px;
+            height: 500px;
+            background: rgba(0, 20, 0, 0.95);
+            border: 3px solid #00ff88;
+            border-radius: 10px;
+            box-shadow: 0 0 50px rgba(0, 255, 136, 0.5);
+            display: flex;
+            flex-direction: column;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .console-header {
+            padding: 15px 20px;
+            background: rgba(0, 255, 136, 0.1);
+            border-bottom: 2px solid #00ff88;
+            color: #00ff88;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .console-close {
+            cursor: pointer;
+            color: #ff00ff;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+
+        .console-close:hover {
+            color: #ff4444;
+        }
+
+        .console-output {
+            flex: 1;
+            padding: 20px;
+            color: #00ff88;
+            overflow-y: auto;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .console-output-line {
+            margin-bottom: 5px;
+        }
+
+        .console-input-area {
+            padding: 15px 20px;
+            background: rgba(0, 255, 136, 0.05);
+            border-top: 2px solid #00ff88;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .console-prompt-symbol {
+            color: #ff00ff;
+            font-weight: bold;
+        }
+
+        .console-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #00ff88;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .console-cursor {
+            display: inline-block;
+            width: 8px;
+            height: 16px;
+            background: #00ff88;
+            animation: cursorBlink 1s infinite;
+        }
+
+        @keyframes cursorBlink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        /* Mobile & TV optimizations */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            header {
+                padding: 60px 15px 30px;
+            }
+
+            .kindred-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .kindred-text {
+                text-align: center;
+            }
+
+            .cards-grid {
+                gap: 20px;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .console-window {
+                width: 95%;
+                height: 70vh;
+            }
+        }
+
+        /* Reduced motion preference */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            
+            .grid-bg, .scanline, .particle {
+                animation: none !important;
+            }
+        }
+
+        /* Large screen optimizations (TV) */
+        @media (min-width: 1920px) {
+            .container {
+                max-width: 1800px;
+            }
+
+            .logo {
+                font-size: 6rem;
+            }
+
+            .featured h2 {
+                font-size: 3rem;
+            }
+
+            .card h3 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-bg" aria-hidden="true"></div>
+    <div class="scanline" aria-hidden="true"></div>
+    <canvas class="matrix-rain" id="matrix" aria-hidden="true"></canvas>
+    <div class="cursor-trail" aria-hidden="true"></div>
+
+    <!-- Floating Particles -->
+    <div class="particle" style="left: 10%; animation-delay: 0s;" aria-hidden="true"></div>
+    <div class="particle" style="left: 50%; animation-delay: 3s;" aria-hidden="true"></div>
+    <div class="particle" style="left: 80%; animation-delay: 7s;" aria-hidden="true"></div>
+
+    <!-- Hidden Console -->
+    <div class="console-overlay" id="consoleOverlay">
+        <div class="console-window">
+            <div class="console-header">
+                <span>r4yyvn://terminal</span>
+                <span class="console-close" id="consoleClose">×</span>
+            </div>
+            <div class="console-output" id="consoleOutput">
+                <div class="console-output-line" style="color: #ff00ff;">SYSTEM INITIALIZED...</div>
+                <div class="console-output-line">Type 'help' for available commands</div>
+                <div class="console-output-line">&nbsp;</div>
+            </div>
+            <div class="console-input-area">
+                <span class="console-prompt-symbol">></span>
+                <input type="text" class="console-input" id="consoleInput" placeholder="Enter command..." autocomplete="off">
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1 class="logo glitch">r4yyvn</h1>
+            <p class="tagline">STREAMER <span>|</span> DESIGNER <span>|</span> CYBERSECURITY</p>
+        </header>
+
+        <div class="status-box">
+            <span class="status-indicator"></span>
+            <span class="status-text">CURRENTLY ONLINE // STREAMING SOON</span>
+        </div>
+
+        <section class="featured">
+            <div class="featured-content">
+                <h2>LIVE ON YOUTUBE</h2>
+                <p>Catch me streaming games, vibing with the community, and creating epic moments. Join the crew and let's make some memories together.</p>
+                <a href="https://youtube.com/@r4yyvn" target="_blank" class="stream-btn" aria-label="Watch r4yyvn on YouTube">Watch Live</a>
+            </div>
+        </section>
+
+        <section class="terminal">
+            <div class="terminal-header">$ cat about.txt</div>
+            <div class="terminal-content">
+                <p><span class="prompt">></span> Loading profile...</p>
+                <p>Hey everyone, my name is Rayyan and I stream on YouTube. Real talk—I'm lowkey trash at video games but I still love playing them. There's just something about the vibes, the community, and creating content that hits different.</p>
+                <p>When I'm not streaming, I'm designing fire websites or diving into cybersecurity. Building cool stuff online and making sure it stays secure is what I do. No cap, just authentic content and good times.</p>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <section class="cards-grid">
+            <article class="card">
+                <h3>// STREAMING</h3>
+                <p>Gaming content, community hangouts, and just having fun. Come chill in the streams and be part of the squad.</p>
+                <ul>
+                    <li>Live gameplay sessions</li>
+                    <li>Community interactions & Q&A</li>
+                    <li>Chill vibes & good energy</li>
+                    <li>New games & challenges</li>
+                </ul>
+            </article>
+
+            <article class="card">
+                <h3>// WEB DESIGN</h3>
+                <p>I build websites that don't look like they're from 2005. Custom designs that actually pop and work the way they should.</p>
+                <ul>
+                    <li>Custom web development</li>
+                    <li>Cyberpunk & modern aesthetics</li>
+                    <li>Interactive experiences</li>
+                    <li>Clean, functional code</li>
+                </ul>
+            </article>
+
+            <article class="card">
+                <h3>// CYBERSECURITY</h3>
+                <p>Making the web a safer place, one secure website at a time. Pen testing, security audits, and building defenses that actually work.</p>
+                <ul>
+                    <li>Penetration testing</li>
+                    <li>Security assessments</li>
+                    <li>Building secure websites</li>
+                    <li>Vulnerability research</li>
+                </ul>
+            </article>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <section class="kindred-section">
+            <div class="kindred-content">
+                <div class="kindred-icon">
+                    <div class="mask-symbol" id="kindredMask">
+                        <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kindred mask symbol">
+                            <defs>
+                                <linearGradient id="wolfSide" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#1a1a2e;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#0f3460;stop-opacity:1" />
+                                </linearGradient>
+                                <linearGradient id="lambSide" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#e8e8e8;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#b8b8d0;stop-opacity:1" />
+                                </linearGradient>
+                                <radialGradient id="blueGlow">
+                                    <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:0.8" />
+                                    <stop offset="100%" style="stop-color:#0066ff;stop-opacity:0" />
+                                </radialGradient>
+                            </defs>
+                            
+                            <circle cx="150" cy="150" r="140" fill="url(#blueGlow)" opacity="0.3">
+                                <animate attributeName="r" values="135;145;135" dur="4s" repeatCount="indefinite"/>
+                            </circle>
+                            
+                            <path d="M 150 80 Q 90 90, 70 120 Q 60 150, 70 180 Q 90 210, 150 220 L 150 80 Z" 
+                                  fill="url(#wolfSide)" stroke="#0a0a0a" stroke-width="2"/>
+                            
+                            <ellipse cx="110" cy="130" rx="12" ry="16" fill="#001a33" opacity="0.8"/>
+                            <ellipse cx="110" cy="130" rx="8" ry="12" fill="#00d4ff">
+                                <animate attributeName="opacity" values="0.8;1;0.8" dur="2s" repeatCount="indefinite"/>
+                            </ellipse>
+                            
+                            <path d="M 150 80 Q 210 90, 230 120 Q 240 150, 230 180 Q 210 210, 150 220 L 150 80 Z" 
+                                  fill="url(#lambSide)" stroke="#d0d0d0" stroke-width="2"/>
+                            
+                            <ellipse cx="190" cy="130" rx="12" ry="16" fill="#b0b0c0" opacity="0.8"/>
+                            <ellipse cx="190" cy="130" rx="8" ry="12" fill="#00d4ff">
+                                <animate attributeName="opacity" values="0.8;1;0.8" dur="2s" repeatCount="indefinite"/>
+                            </ellipse>
+                            
+                            <line x1="150" y1="80" x2="150" y2="220" stroke="#00d4ff" stroke-width="3" opacity="0.6">
+                                <animate attributeName="opacity" values="0.4;0.8;0.4" dur="3s" repeatCount="indefinite"/>
+                            </line>
+                            
+                            <circle cx="150" cy="150" r="15" fill="none" stroke="#00d4ff" stroke-width="2" opacity="0.7">
+                                <animate attributeName="r" values="12;18;12" dur="3s" repeatCount="indefinite"/>
+                            </circle>
+                        </svg>
+                    </div>
+                </div>
+                <div class="kindred-text">
+                    <h2>KINDRED MAIN</h2>
+                    <p class="kindred-quote">"Never one... without the other."</p>
+                    <p>My main champion in League of Legends. The eternal hunters, Lamb and Wolf, perfectly balanced between life and death. Mastering the mark, kiting like a beast, and always respecting the dance. Kindred isn't just a champ—it's a whole vibe.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <section class="skills-section">
+            <h2 class="section-title">// TECH STACK</h2>
+            <div class="skills-grid">
+                <div class="skill-badge" tabindex="0"><span>React</span></div>
+                <div class="skill-badge" tabindex="0"><span>Web Design</span></div>
+                <div class="skill-badge" tabindex="0"><span>UI/UX</span></div>
+                <div class="skill-badge" tabindex="0"><span>Cybersecurity</span></div>
+                <div class="skill-badge" tabindex="0"><span>Pen Testing</span></div>
+                <div class="skill-badge" tabindex="0"><span>Streaming</span></div>
+                <div class="skill-badge" tabindex="0"><span>Video Editing</span></div>
+                <div class="skill-badge" tabindex="0"><span>Gaming</span></div>
+            </div>
+        </section>
+
+        <section class="quote-section">
+            <p>"Level up in game, level up in life. Stay locked in, keep vibing."</p>
+        </section>
+
+        <section class="terminal">
+            <div class="terminal-header">$ ls -la ./connect</div>
+            <div class="terminal-content">
+                <p><span class="prompt">></span> Wanna collaborate? Just hmu on socials.</p>
+                <p><span class="prompt">></span> Follow for daily content, stream updates, and behind-the-scenes stuff.</p>
+            </div>
+        </section>
+
+        <section class="social-section">
+            <div class="social-header">
+                <h3>CONNECT</h3>
+                <p>Wanna collaborate? Just hmu</p>
+            </div>
+            <div class="social-links">
+                <a href="https://youtube.com/@r4yyvn" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Visit r4yyvn on YouTube">YouTube</a>
+                <a href="https://tiktok.com/@r4yyvn" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Visit r4yyvn on TikTok">TikTok</a>
+                <a href="https://instagram.com/r4yyvn" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Visit r4yyvn on Instagram">Instagram</a>
+            </div>
+        </section>
+
+        <footer>
+            <p>&lt;/&gt; Built by r4yyvn © 2025</p>
+            <p style="margin-top: 10px; opacity: 0.7;">[ SYSTEM ONLINE :: ALL CIRCUITS NOMINAL ]</p>
+        </footer>
+    </div>
+
+    <script>
+        // Matrix rain effect
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲンr4yyvn';
+        const charArray = chars.split('');
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        const drops = [];
+
+        for (let i = 0; i < columns; i++) {
+            drops[i] = Math.random() * -100;
+        }
+
+        let matrixIntensity = 0.05;
+
+        function drawMatrix() {
+            ctx.fillStyle = `rgba(10, 10, 10, ${matrixIntensity})`;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#ff00ff';
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = charArray[Math.floor(Math.random() * charArray.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+            
+            requestAnimationFrame(drawMatrix);
+        }
+
+        drawMatrix();
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Custom cursor trail
+        const cursorTrail = document.querySelector('.cursor-trail');
+        let mouseX = 0, mouseY = 0;
+        let trailX = 0, trailY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            cursorTrail.style.opacity = '1';
+        });
+
+        function animateCursor() {
+            trailX += (mouseX - trailX) * 0.1;
+            trailY += (mouseY - trailY) * 0.1;
+            
+            cursorTrail.style.left = trailX + 'px';
+            cursorTrail.style.top = trailY + 'px';
+            
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        // Fade-in sections on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section, .card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Console Easter Egg
+        const consoleOverlay = document.getElementById('consoleOverlay');
+        const consoleInput = document.getElementById('consoleInput');
+        const consoleOutput = document.getElementById('consoleOutput');
+        const consoleClose = document.getElementById('consoleClose');
+        const kindredMask = document.getElementById('kindredMask');
+
+        let consoleOpen = false;
+        let lastTapTime = 0;
+        let tapCount = 0;
+        let matrixTimeout;
+        let kindredTimeout;
+
+        // Desktop: Press "/" to open console
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '/' && !consoleOpen) {
+                e.preventDefault();
+                openConsole();
+            } else if (e.key === 'Escape' && consoleOpen) {
+                closeConsole();
+            }
+        });
+
+        // Mobile: Double tap bottom-right corner
+        document.addEventListener('touchend', (e) => {
+            const touch = e.changedTouches[0];
+            const x = touch.clientX;
+            const y = touch.clientY;
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+
+            // Check if tap is in bottom-right corner (last 20% of screen)
+            if (x > windowWidth * 0.8 && y > windowHeight * 0.8) {
+                const currentTime = new Date().getTime();
+                if (currentTime - lastTapTime < 500) {
+                    tapCount++;
+                    if (tapCount === 2 && !consoleOpen) {
+                        openConsole();
+                        tapCount = 0;
+                    }
+                } else {
+                    tapCount = 1;
+                }
+                lastTapTime = currentTime;
+            }
+        });
+
+        // Close console
+        consoleClose.addEventListener('click', closeConsole);
+        consoleOverlay.addEventListener('click', (e) => {
+            if (e.target === consoleOverlay) {
+                closeConsole();
+            }
+        });
+
+        function openConsole() {
+            consoleOpen = true;
+            consoleOverlay.classList.add('active');
+            consoleInput.focus();
+        }
+
+        function closeConsole() {
+            consoleOpen = false;
+            consoleOverlay.classList.remove('active');
+        }
+
+        // Console overflow fix for mobile
+        consoleInput.addEventListener('focus', () => {
+            setTimeout(() => {
+                consoleOverlay.scrollTo(0, consoleOverlay.scrollHeight);
+            }, 300);
+        });
+
+        // Console commands
+        consoleInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const command = consoleInput.value.trim().toLowerCase();
+                processCommand(command);
+                consoleInput.value = '';
+            }
+        });
+
+        function addOutput(text, color = '#00ff88') {
+            const line = document.createElement('div');
+            line.className = 'console-output-line';
+            line.style.color = color;
+            line.textContent = text;
+            consoleOutput.appendChild(line);
+            consoleOutput.scrollTop = consoleOutput.scrollHeight;
+        }
+
+        function processCommand(cmd) {
+            addOutput(`> ${cmd}`, '#ff00ff');
+
+            switch(cmd) {
+                case 'help':
+                    addOutput('Available commands:');
+                    addOutput('  help     - Show this help message');
+                    addOutput('  about    - Learn about r4yyvn');
+                    addOutput('  kindred  - Activate Kindred glow');
+                    addOutput('  matrix   - Intensify matrix effect');
+                    addOutput('  clear    - Clear console output');
+                    addOutput('  socials  - Show social links');
+                    break;
+
+                case 'about':
+                    addOutput('r4yyvn - Streamer, Designer & Cybersecurity enthusiast');
+                    addOutput('Building cyberpunk experiences and streaming good vibes');
+                    addOutput('League of Legends Kindred main | YouTube content creator');
+                    break;
+
+                case 'kindred':
+                    clearTimeout(kindredTimeout);
+                    addOutput('Activating Kindred glow...');
+                    kindredMask.classList.add('glow-boost');
+                    kindredTimeout = setTimeout(() => {
+                        kindredMask.classList.remove('glow-boost');
+                        addOutput('Kindred returns to the shadows...', '#6C5CE7');
+                    }, 3000);
+                    break;
+
+                case 'matrix':
+                    clearTimeout(matrixTimeout);
+                    matrixIntensity = 0.02;
+                    addOutput('Intensifying matrix rain...');
+                    matrixTimeout = setTimeout(() => {
+                        matrixIntensity = 0.05;
+                        addOutput('Matrix effect normalized', '#66ffcc');
+                    }, 3000);
+                    break;
+
+                case 'clear':
+                    consoleOutput.innerHTML = '';
+                    addOutput('Console cleared', '#ff00ff');
+                    break;
+
+                case 'socials':
+                    addOutput('Connect with r4yyvn:');
+                    addOutput('  YouTube:   youtube.com/@r4yyvn');
+                    addOutput('  TikTok:    tiktok.com/@r4yyvn');
+                    addOutput('  Instagram: instagram.com/r4yyvn');
+                    break;
+
+                case '':
+                    break;
+
+                default:
+                    addOutput(`Command not found: ${cmd}`, '#ff4444');
+                    addOutput('Type "help" for available commands');
+            }
+        }
+
+        // Check for reduced motion preference
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReducedMotion) {
+            document.querySelectorAll('.particle, .grid-bg, .scanline').forEach(el => {
+                el.style.animation = 'none';
+            });
+        }
+    </script>
+</body>
+</html>
